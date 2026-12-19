@@ -1,5 +1,8 @@
 # Comandaria Express
 
+[![PHP - sintaxe](https://github.com/domgaga79/comandaria/actions/workflows/php-lint.yml/badge.svg)](https://github.com/domgaga79/comandaria/actions/workflows/php-lint.yml)
+
+
 Sistema de comandas para restaurantes, bares e lanchonetes. A equipe registra pedidos no atendimento ou recebe pedidos feitos pelo cliente via QR Code. A cozinha acompanha o preparo, e o caixa fecha a comanda.
 
 ## Telas do sistema
@@ -71,3 +74,7 @@ A aplicação usa PHP, MySQL ou MariaDB, JavaScript e Bootstrap. O login Google 
 | `config/` e `helpers/` | Configuração e utilitários PHP. |
 | `database/` e `sql/` | Correções e scripts SQL auxiliares. |
 | `burguershake/` | Variante legada da aplicação. |
+
+## Validação automatizada
+
+O workflow [PHP lint](.github/workflows/php-lint.yml) verifica a sintaxe dos arquivos PHP versionados com PHP 8.4. Não executa o sistema, não acessa bancos e não faz deploy. A validação funcional e a compatibilidade com o ambiente de hospedagem são etapas separadas.
