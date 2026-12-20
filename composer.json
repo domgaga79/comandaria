@@ -1,5 +1,15 @@
 {
-  "require": {
-    "google/apiclient": "^2.0"
-  }
+    "require": {
+        "google/apiclient": "^2.0"
+    },
+    "extra": {
+        "google/apiclient-services": [
+            "Oauth2"
+        ]
+    },
+    "scripts": {
+        "pre-autoload-dump": [
+            "Google\\Task\\Composer::cleanup"
+        ]
+    }
 }
