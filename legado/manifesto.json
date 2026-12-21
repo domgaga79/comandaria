@@ -1,0 +1,43 @@
+[
+  {
+    "arquivo": "public/assets/dashboard.css",
+    "bytes": 3677,
+    "sha256": "347a3a518199c564578a44495e977a5e568b6b8106c47dafef4abce784b5b45f",
+    "scrollbar": 2,
+    "referencias": [
+      "dashboard.php"
+    ]
+  },
+  {
+    "arquivo": "public/assets/management.css",
+    "bytes": 12205,
+    "sha256": "4956b12b334a4d8a41e4689cd0aa8a73c94f578e92acdd2d160c8c6538ee5f0d",
+    "scrollbar": 2,
+    "referencias": [
+      "admin_empresas.php",
+      "categorias.php",
+      "gerar_qr_mesas.php",
+      "produtos.php",
+      "usuarios.php"
+    ]
+  },
+  {
+    "arquivo": "public/assets/staff.css",
+    "bytes": 5694,
+    "sha256": "d41854db6e59a58e8a7eb34b64595fcaf65f5a1fb4b39ddce3613576b279a5f7",
+    "scrollbar": 2,
+    "referencias": [
+      "admin_empresas.php",
+      "categorias.php",
+      "controle_prazo.php",
+      "dashboard.php",
+      "gerar_qr_mesas.php",
+      "index.php",
+      "painel_caixa.php",
+      "painel_cozinha.php",
+      "produtos.php",
+      "relatorios.php",
+      "usuarios.php"
+    ]
+  }
+]
