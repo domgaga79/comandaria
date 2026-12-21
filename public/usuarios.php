@@ -626,6 +626,8 @@ body {
     color: #ffda6a;
 }
 </style>
+<link rel="stylesheet" href="assets/comandaria-theme-v4.css">
+<script src="assets/comandaria-theme-v4.js"></script>
 </head>
 
 <body>

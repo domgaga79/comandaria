@@ -1,0 +1,5 @@
+html[data-comandaria-theme="light"] body {background:#f4f5f7;color:#171717;}
+html[data-comandaria-theme="light"] .userbox .inner {background:#fff;color:#171717;}
+html[data-comandaria-theme="light"] .busca {background:#f4f5f7;}
+.ce-theme-toggle {display:inline-block;margin:4px 8px;padding:4px 12px;border:1px solid #aaa;border-radius:999px;background:#fff;color:#111;font:inherit;cursor:pointer;}
+@media print {.ce-theme-toggle{display:none!important;}}

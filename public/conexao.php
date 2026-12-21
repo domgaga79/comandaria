@@ -102,3 +102,18 @@ try {
     echo '<h3>Erro ao conectar ao banco de dados.</h3>';
     exit;
 }
+
+// COMANDARIA_DEMO_READONLY_V51
+if (!empty($_SESSION['comandaria_demo'])) {
+    try {
+        if (!isset($conn) ||
+            !($conn instanceof mysqli) ||
+            !$conn->query("SET SESSION TRANSACTION READ ONLY")) {
+            throw new RuntimeException('Protecao indisponivel');
+        }
+    } catch (Throwable $e) {
+        error_log('[COMANDARIA DEMO] Falha na protecao do banco');
+        http_response_code(503);
+        exit('Demonstracao temporariamente indisponivel.');
+    }
+}

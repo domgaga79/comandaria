@@ -361,6 +361,15 @@ img {
   }
 }
 </style>
+<style>
+html[data-comandaria-theme="light"] body {background:#f4f5f7;color:#171717;}
+html[data-comandaria-theme="light"] .userbox .inner {background:#fff;}
+html[data-comandaria-theme="light"] .logout {color:#765500;}
+html[data-comandaria-theme="light"] .header {background:#111;}
+html[data-comandaria-theme="light"] .card-menu {box-shadow:0 4px 16px rgba(0,0,0,.12);}
+.theme-toggle {border:1px solid #aaa;border-radius:999px;padding:4px 12px;background:#fff;color:#111;font:inherit;cursor:pointer;}
+</style>
+<script>try{document.documentElement.dataset.comandariaTheme=localStorage.getItem('comandaria-theme')==='light'?'light':'dark'}catch(e){}</script>
 </head>
 
 <body>
@@ -376,6 +385,7 @@ img {
             <strong><?= h($nome) ?></strong>
         </span>
 
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Alternar tema">Tema claro</button>
         <a href="logout.php" class="logout">
             sair
         </a>
@@ -617,5 +627,6 @@ img {
 
 <?php require __DIR__ . '/includes/onboarding_tour.php'; ?>
 
+<script>(function(){const b=document.getElementById('theme-toggle'),r=document.documentElement;function update(){b.textContent=r.dataset.comandariaTheme==='light'?'☾ Tema escuro':'☀ Tema claro';}update();b.addEventListener('click',function(){r.dataset.comandariaTheme=r.dataset.comandariaTheme==='light'?'dark':'light';try{localStorage.setItem('comandaria-theme',r.dataset.comandariaTheme)}catch(e){}update();});})();</script>
 </body>
 </html>

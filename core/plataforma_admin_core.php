@@ -32,6 +32,7 @@ if(!function_exists('plataformaNormalizarTelefone')){
 
 if(!function_exists('plataformaEhAdminPlataforma')){
     function plataformaEhAdminPlataforma(mysqli $conn): bool {
+        if(!empty($_SESSION['comandaria_demo'])){ return false; }
         if(!function_exists('authTipo') || !function_exists('authEmpresaId')){
             return false;
         }

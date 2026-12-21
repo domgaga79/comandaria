@@ -1539,6 +1539,11 @@ $anoAtual = date('Y');
                     <a class="btn btn-primary" href="<?= htmlspecialchars($linkWhatsappFree, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener">Fale com a Bacuri</a>
                     <a class="btn btn-secondary" href="#planos">Ver planos</a>
                     <a class="btn btn-ghost btn-access-glow" href="<?= htmlspecialchars($linkLogin, ENT_QUOTES, 'UTF-8') ?>">Acessar Sistema</a>
+<?php if (is_file(__DIR__.'/.demo-v5-enabled')): ?>
+<a class="btn btn-ghost btn-access-glow"
+   href="login.php?demo=1">Experimentar demonstração</a>
+<?php endif; ?>
+
                 </div>
 
                 <div class="quick-highlights" aria-label="Destaques">
