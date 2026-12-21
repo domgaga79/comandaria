@@ -26,6 +26,10 @@ if(!function_exists('tenantResolverEmpresaId')){
     function tenantResolverEmpresaId(?int $empresaId = null): int {
         $empresaId = $empresaId !== null ? (int)$empresaId : (tenantEmpresaIdSessao() ?? 0);
 
+        if(!empty($_SESSION['comandaria_demo']) && $empresaId !== 16){
+            throw new Exception('Empresa indisponível na demonstração.');
+        }
+
         if($empresaId <= 0){
             throw new Exception('Empresa não identificada no contexto da requisição. Faça login novamente.');
         }

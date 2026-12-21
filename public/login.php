@@ -306,7 +306,7 @@ img {
 <div class="login-card">
 
     <div class="login-header">
-        <img src="images/topo_comandaria_shake.png" alt="Comandaria Express">
+        <img src="images/comandaria_logo.png" alt="Comandaria Express">
 
         <h1>Acesso ao Sistema</h1>
     </div>
@@ -368,6 +368,18 @@ img {
             <img src="https://www.svgrepo.com/show/355037/google.svg" width="20" height="20" alt="Google">
             Entrar com Google
         </a>
+<?php if (is_file(__DIR__.'/../.demo-v5-enabled') && session_status() === PHP_SESSION_ACTIVE && empty($_SESSION['user_id'])): ?>
+    <?php
+    $_SESSION['demo_csrf'] ??= bin2hex(random_bytes(32));
+    ?>
+    <form id="comandaria-demo-form" method="post" action="demo_login.php" style="margin-top:12px">
+        <input type="hidden" name="demo_csrf"
+               value="<?= htmlspecialchars($_SESSION['demo_csrf'], ENT_QUOTES, 'UTF-8') ?>">
+        <button type="submit" class="btn-google" style="width:100%;cursor:pointer;background:#ffc107;color:#151515;border:1px solid #ffc107">
+            Experimentar demonstração
+        </button>
+    </form>
+<?php endif; ?>
 
     </div>
 
@@ -376,6 +388,21 @@ img {
     </div>
 
 </div>
+
+
+
+
+
+<?php if (($_GET['demo'] ?? '') === '1'): ?>
+<script>
+(function () {
+    const form = document.getElementById('comandaria-demo-form');
+    if (form) {
+        form.requestSubmit();
+    }
+})();
+</script>
+<?php endif; ?>
 
 </body>
 </html>

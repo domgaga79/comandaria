@@ -372,3 +372,27 @@ if(!function_exists('redirectByRole')){
 */
 
 requireLogin();
+if(!empty($_SESSION['comandaria_demo'])){
+    // COMANDARIA_DEMO_V54
+    if (!is_file(__DIR__.'/../.demo-v5-enabled')) {
+        $_SESSION = [];
+        session_destroy();
+        http_response_code(403);
+        exit('Demonstracao indisponivel.');
+    }
+
+    foreach (['empresa_id', 'empresaId', 'tenant_id'] as $key) {
+        if (isset($_GET[$key]) &&
+            (!is_scalar($_GET[$key]) ||
+             (string)$_GET[$key] !== '16')) {
+            http_response_code(403);
+            exit('Empresa indisponivel na demonstracao.');
+        }
+    }
+
+    $allowed = ['dashboard.php','index.php','painel_cozinha.php','painel_caixa.php','produtos.php','categorias.php','relatorios.php','controle_prazo.php','listar_pedidos.php','buscar_pedido.php','logout.php'];
+    if((int)($_SESSION['empresa_id'] ?? 0) !== 16 || ($_SESSION['empresa_slug'] ?? '') !== 'comandaria-demo' || !in_array(basename($_SERVER['SCRIPT_FILENAME'] ?? ''), $allowed, true) || !in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET','HEAD'], true)){
+        if(isJsonRequest()){ authJsonError('Operação indisponível na demonstração.',403); }
+        authHtmlDenied('Operação indisponível na demonstração.');
+    }
+}

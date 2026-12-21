@@ -6,3 +6,9 @@ error_log
 *.bak
 *.sql.gz
 *.zip
+
+/.demo-v5-enabled
+
+/public/conexao.php
+
+/.env
