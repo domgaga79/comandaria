@@ -4,6 +4,8 @@
 
 Sistema de comandas para restaurantes, bares e lanchonetes. A equipe registra pedidos no atendimento ou recebe pedidos feitos pelo cliente via QR Code. A cozinha acompanha o preparo, e o caixa fecha a comanda.
 
+[Abrir a Comandaria](https://comandaria.bacuridigital.com/) e selecionar **Experimentar demonstração** para conhecer o painel administrativo.
+
 ## Telas do sistema
 
 Capturas da interface com dados fictícios.
