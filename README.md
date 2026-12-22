@@ -2,7 +2,6 @@
 
 [![PHP - sintaxe](https://github.com/domgaga79/comandaria/actions/workflows/php-lint.yml/badge.svg)](https://github.com/domgaga79/comandaria/actions/workflows/php-lint.yml)
 
-
 Sistema de comandas para restaurantes, bares e lanchonetes. A equipe registra pedidos no atendimento ou recebe pedidos feitos pelo cliente via QR Code. A cozinha acompanha o preparo, e o caixa fecha a comanda.
 
 ## Telas do sistema
@@ -29,9 +28,9 @@ Selecione uma mesa ou abra uma comanda por cliente. O total fica ao lado do carr
 
 ### Pedido por QR Code e login
 
-| Pedido por QR Code | Entrada da equipe |
+| Mesaria Express — pedido por QR Code | Comandaria Express — entrada da equipe |
 | --- | --- |
-| <img src="docs/telas/pedido-qr.png" width="270" alt="Cardápio por QR Code com um item no carrinho"> | ![Tela de login da Comandaria Express](docs/telas/login.png) |
+| <img src="docs/telas/pedido-qr.png" width="270" alt="Cardápio da Mesaria Express por QR Code com um item no carrinho"> | ![Tela de login da Comandaria Express](docs/telas/login.png) |
 
 ## Fluxo de trabalho
 
