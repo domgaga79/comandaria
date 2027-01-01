@@ -771,7 +771,8 @@ const api = {
     async mesas(){
 
         const res = await fetch('listar_mesas.php', {
-            cache: 'no-store'
+            cache: 'no-store',
+            headers: { 'Accept': 'application/json' }
         });
 
         const data = await res.json();
@@ -786,7 +787,8 @@ const api = {
     async clientesAbertos(){
 
         const res = await fetch('listar_clientes_abertos.php', {
-            cache: 'no-store'
+            cache: 'no-store',
+            headers: { 'Accept': 'application/json' }
         });
 
         const text = await res.text();
@@ -796,7 +798,7 @@ const api = {
         try {
             data = JSON.parse(text);
         } catch(e) {
-            throw new Error('listar_clientes_abertos.php retornou resposta inválida: ' + text.substring(0, 120));
+            throw new Error(res.status === 401 ? 'Sessão expirada. Entre novamente.' : 'Não foi possível consultar os clientes abertos.');
         }
 
         if(!res.ok){
