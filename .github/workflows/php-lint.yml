@@ -25,3 +25,5 @@ jobs:
         run: |
           set -euo pipefail
           git ls-files -z -- '*.php' | xargs -0 -r -n 1 php -l
+      - name: Testar isolamento e consultas da demonstração
+        run: python3 tests/test_demo_read_guard.py
