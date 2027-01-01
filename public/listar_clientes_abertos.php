@@ -1,18 +1,16 @@
 <?php
-require __DIR__ . '/auth.php';
-requireRole(['atendente','admin']);
-
-if(session_status() === PHP_SESSION_NONE){
-    session_start();
-}
-
-header("Content-Type: application/json; charset=utf-8");
-
+// Endpoint de consulta: erros de autenticação também usam JSON.
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
 ini_set('display_errors', 0);
 ini_set('log_errors', 1);
 error_reporting(E_ALL);
 
 date_default_timezone_set('America/Bahia');
+$_SERVER['HTTP_ACCEPT'] = 'application/json';
+
+require __DIR__ . '/auth.php';
+requireRole(['atendente','admin']);
 
 require __DIR__ . '/conexao.php';
 require __DIR__ . '/../core/tenant_core.php';
@@ -106,7 +104,7 @@ try {
     echo json_encode(
         [
             'ok' => false,
-            'erro' => $e->getMessage()
+            'erro' => 'Não foi possível consultar os clientes abertos.'
         ],
         JSON_UNESCAPED_UNICODE
     );
