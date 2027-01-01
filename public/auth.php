@@ -390,7 +390,7 @@ if(!empty($_SESSION['comandaria_demo'])){
         }
     }
 
-    $allowed = ['dashboard.php','index.php','painel_cozinha.php','painel_caixa.php','produtos.php','categorias.php','relatorios.php','controle_prazo.php','listar_pedidos.php','buscar_pedido.php','logout.php'];
+    $allowed = ['dashboard.php','index.php','painel_cozinha.php','painel_caixa.php','produtos.php','categorias.php','relatorios.php','controle_prazo.php','listar_pedidos.php','buscar_pedido.php','listar_clientes_abertos.php','listar_mesas.php','logout.php'];
     if((int)($_SESSION['empresa_id'] ?? 0) !== 16 || ($_SESSION['empresa_slug'] ?? '') !== 'comandaria-demo' || !in_array(basename($_SERVER['SCRIPT_FILENAME'] ?? ''), $allowed, true) || !in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET','HEAD'], true)){
         if(isJsonRequest()){ authJsonError('Operação indisponível na demonstração.',403); }
         authHtmlDenied('Operação indisponível na demonstração.');
